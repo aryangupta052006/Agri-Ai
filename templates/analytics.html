@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - SeedScan AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <i class="fas fa-seedling"></i>
+                <h1>SeedScan AI</h1>
+            </div>
+            <div class="user-profile">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-info">
+                    <div class="user-avatar">JD</div>
+                    <span>John Doe</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/upload" class="nav-link">
+                        <i class="fas fa-upload"></i>
+                        <span>Upload Samples</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/analytics" class="nav-link active">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/history" class="nav-link">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/settings" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/help" class="nav-link">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="page-header fade-in">
+                <h2 class="page-title">Analytics Dashboard</h2>
+                <p class="page-subtitle">Comprehensive analysis of seed damage detection and trends</p>
+            </div>
+            
+            <div class="analytics-controls fade-in">
+                <div class="date-filter">
+                    <label for="dateFrom">From:</label>
+                    <input type="date" id="dateFrom">
+                    <label for="dateTo">To:</label>
+                    <input type="date" id="dateTo">
+                    <button class="filter-apply-btn">Apply Filter</button>
+                </div>
+                <div class="export-options">
+                    <button class="export-btn"><i class="fas fa-file-csv"></i> Export CSV</button>
+                    <button class="export-btn"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                </div>
+            </div>
+            
+            <div class="analytics-dashboard fade-in">
+                <div class="analytics-summary">
+                    <div class="summary-card">
+                        <h3>Total Analysis</h3>
+                        <p class="summary-value" id="totalAnalysis">0</p>
+                        <p class="summary-change positive">+12% from last month</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Detection Rate</h3>
+                        <p class="summary-value" id="detectionRate">0%</p>
+                        <p class="summary-change positive">+5% from last month</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Avg. Confidence</h3>
+                        <p class="summary-value" id="avgConfidence">0%</p>
+                        <p class="summary-change negative">-2% from last month</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Critical Cases</h3>
+                        <p class="summary-value" id="criticalCases">0</p>
+                        <p class="summary-change positive">+3% from last month</p>
+                    </div>
+                </div>
+                
+                <div class="analytics-charts">
+                    <div class="chart-container-large">
+                        <h3>Damage Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="damageDistributionChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container-large">
+                        <h3>Detection Accuracy Over Time</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="accuracyOverTimeChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container-large">
+                        <h3>Damage Severity Comparison</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="severityComparisonChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container-large">
+                        <h3>Analysis Volume by Day</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="volumeByDayChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+</body>
+</html>

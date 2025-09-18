@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - SeedScan AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <i class="fas fa-seedling"></i>
+                <h1>SeedScan AI</h1>
+            </div>
+            <div class="user-profile">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-info">
+                    <div class="user-avatar">JD</div>
+                    <span>John Doe</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/upload" class="nav-link">
+                        <i class="fas fa-upload"></i>
+                        <span>Upload Samples</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/analytics" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/history" class="nav-link">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/settings" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/help" class="nav-link active">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="page-header fade-in">
+                <h2 class="page-title">Help & Support</h2>
+                <p class="page-subtitle">Find answers to common questions and get support</p>
+            </div>
+            
+            <div class="help-container fade-in">
+                <div class="help-search">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search for help articles..." id="helpSearchInput">
+                    </div>
+                </div>
+                
+                <div class="help-categories">
+                    <div class="help-category">
+                        <div class="category-header">
+                            <i class="fas fa-upload"></i>
+                            <h3>Getting Started</h3>
+                        </div>
+                        <div class="category-items">
+                            <div class="help-item">
+                                <h4>How to upload seed samples</h4>
+                                <p>Learn how to properly upload seed sample images for analysis.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                            <div class="help-item">
+                                <h4>Supported image formats</h4>
+                                <p>Find out which image formats are supported and recommended.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                            <div class="help-item">
+                                <h4>Understanding analysis results</h4>
+                                <p>Learn how to interpret the results provided by the AI analysis.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="help-category">
+                        <div class="category-header">
+                            <i class="fas fa-cog"></i>
+                            <h3>System Configuration</h3>
+                        </div>
+                        <div class="category-items">
+                            <div class="help-item">
+                                <h4>Model settings</h4>
+                                <p>Configure the AI model parameters to suit your specific needs.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                            <div class="help-item">
+                                <h4>Detection sensitivity</h4>
+                                <p>Adjust the sensitivity of damage detection algorithms.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                            <div class="help-item">
+                                <h4>Account management</h4>
+                                <p>Manage your account settings and preferences.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="help-category">
+                        <div class="category-header">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>Analytics & Reporting</h3>
+                        </div>
+                        <div class="category-items">
+                            <div class="help-item">
+                                <h4>Understanding analytics</h4>
+                                <p>Learn how to interpret the analytics dashboard and charts.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                            <div class="help-item">
+                                <h4>Exporting data</h4>
+                                <p>Find out how to export your analysis data for external use.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                            <div class="help-item">
+                                <h4>Creating custom reports</h4>
+                                <p>Learn how to generate custom reports from your analysis data.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="help-category">
+                        <div class="category-header">
+                            <i class="fas fa-question-circle"></i>
+                            <h3>Troubleshooting</h3>
+                        </div>
+                        <div class="category-items">
+                            <div class="help-item">
+                                <h4>Common upload issues</h4>
+                                <p>Solutions for common problems encountered during image upload.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                            <div class="help-item">
+                                <h4>Analysis errors</h4>
+                                <p>What to do when the analysis fails or produces unexpected results.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                            <div class="help-item">
+                                <h4>Performance issues</h4>
+                                <p>Tips for improving system performance and response times.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="help-contact">
+                    <h3>Still Need Help?</h3>
+                    <p>If you couldn't find the answer to your question, our support team is ready to assist you.</p>
+                    <div class="contact-options">
+                        <div class="contact-option">
+                            <i class="fas fa-envelope"></i>
+                            <h4>Email Support</h4>
+                            <p>support@seedscan.ai</p>
+                            <p>Response time: 24-48 hours</p>
+                        </div>
+                        <div class="contact-option">
+                            <i class="fas fa-comments"></i>
+                            <h4>Live Chat</h4>
+                            <p>Available Monday-Friday, 9AM-5PM EST</p>
+                            <button class="chat-btn">Start Chat</button>
+                        </div>
+                        <div class="contact-option">
+                            <i class="fas fa-book"></i>
+                            <h4>Documentation</h4>
+                            <p>Comprehensive guides and API documentation</p>
+                            <a href="#" class="read-more">View Docs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/help.js') }}"></script>
+</body>
+</html>

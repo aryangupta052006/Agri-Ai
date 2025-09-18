@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Samples - SeedScan AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <i class="fas fa-seedling"></i>
+                <h1>SeedScan AI</h1>
+            </div>
+            <div class="user-profile">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-info">
+                    <div class="user-avatar">JD</div>
+                    <span>John Doe</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/upload" class="nav-link active">
+                        <i class="fas fa-upload"></i>
+                        <span>Upload Samples</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/analytics" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/history" class="nav-link">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/settings" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/help" class="nav-link">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="page-header fade-in">
+                <h2 class="page-title">Upload Seed Samples</h2>
+                <p class="page-subtitle">Upload seed sample images for AI-powered damage analysis</p>
+            </div>
+            
+            <div class="upload-page-container fade-in">
+                <div class="upload-area-large" id="uploadArea">
+                    <div class="upload-icon-large">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text-large">
+                        <h3>Drag & Drop Seed Sample Images</h3>
+                        <p>or click to browse files from your device</p>
+                    </div>
+                    <button class="upload-btn-large" id="uploadBtn">Select Files</button>
+                    <input type="file" class="file-input" id="fileInput" multiple accept="image/*">
+                </div>
+                
+                <div class="upload-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-info-circle"></i> Supported Formats</h3>
+                        <p>JPG, JPEG, PNG</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-ruler"></i> Recommended Size</h3>
+                        <p>Minimum 500x500 pixels</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-balance-scale"></i> Maximum File Size</h3>
+                        <p>16MB per image</p>
+                    </div>
+                </div>
+                
+                <div class="image-preview-container" id="imagePreviewContainer" style="display: none;">
+                    <h3>Preview</h3>
+                    <div class="image-preview-grid" id="imagePreviewGrid">
+                        <!-- Preview images will be added here -->
+                    </div>
+                    <button class="analyze-btn" id="analyzeBtn">Analyze All Images</button>
+                </div>
+                
+                <div class="analysis-results" id="analysisResults" style="display: none;">
+                    <h3>Analysis Results</h3>
+                    <div class="results-container" id="resultsContainer">
+                        <!-- Results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+</body>
+</html>
